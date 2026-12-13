@@ -1,0 +1,66 @@
+[
+  {
+    "line": 2,
+    "inputs": {
+      "id": "pain_ITT",
+      "scale": "difference",
+      "better": "lower",
+      "lower": "-0.2",
+      "upper": "0.7",
+      "boundary": "1",
+      "claim": "met"
+    },
+    "bound": "upper",
+    "value": "0.7",
+    "criterion": "met",
+    "flag": "consistent"
+  },
+  {
+    "line": 3,
+    "inputs": {
+      "id": "pain_PP",
+      "scale": "difference",
+      "better": "lower",
+      "lower": "-0.1",
+      "upper": "1.2",
+      "boundary": "1",
+      "claim": "met"
+    },
+    "bound": "upper",
+    "value": "1.2",
+    "criterion": "not_met",
+    "flag": "review_claim"
+  },
+  {
+    "line": 4,
+    "inputs": {
+      "id": "recovery",
+      "scale": "ratio",
+      "better": "higher",
+      "lower": "0.80",
+      "upper": "1.05",
+      "boundary": "0.8",
+      "claim": "met"
+    },
+    "bound": "lower",
+    "value": "0.80",
+    "criterion": "touches_boundary",
+    "flag": "review_precision"
+  },
+  {
+    "line": 5,
+    "inputs": {
+      "id": "risk",
+      "scale": "ratio",
+      "better": "lower",
+      "lower": "0.98",
+      "upper": "1.22",
+      "boundary": "1.25",
+      "claim": "unknown"
+    },
+    "bound": "upper",
+    "value": "1.22",
+    "criterion": "met",
+    "flag": "no_claim"
+  }
+]

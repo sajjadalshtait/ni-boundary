@@ -1,0 +1,5 @@
+id,scale,better,lower,upper,boundary,claim
+pain_ITT,difference,lower,-0.2,0.7,1,met
+pain_PP,difference,lower,-0.1,1.2,1,met
+recovery,ratio,higher,0.80,1.05,0.8,met
+risk,ratio,lower,0.98,1.22,1.25,unknown

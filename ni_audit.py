@@ -2,6 +2,12 @@
 import argparse
 import csv
 import json
+import hashlib
+import io
+import re
+from collections import Counter
+
+VERSION = "0.2.0"
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -9,6 +15,8 @@ FIELDS = "id scale better lower upper boundary claim".split()
 
 
 def number(value):
+    if not re.fullmatch(r"[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)(?:[eE][+-]?[0-9]+)?", value.strip()):
+        raise ValueError("Expected a decimal number")
     try:
         result = Decimal(value)
     except (InvalidOperation, TypeError, ValueError):
@@ -53,15 +61,14 @@ def batch(stream):
     reader = csv.DictReader(stream, strict=True)
     if reader.fieldnames != FIELDS:
         raise ValueError("Expected header: " + ",".join(FIELDS))
-    seen = set()
-    for row in reader:
-        item = dict(line=reader.line_num, inputs={k: row[k] for k in FIELDS})
+    records = [(reader.line_num, row) for row in reader]
+    ids = Counter((row.get("id") or "").strip() for _, row in records)
+    for line, row in records:
+        item = dict(line=line, inputs={k: row[k] for k in FIELDS})
         try:
             result = audit(row)
-            label = row["id"].strip()
-            if label in seen:
+            if ids[row["id"].strip()] > 1:
                 raise ValueError("Duplicate id")
-            seen.add(label)
             item.update(result)
         except ValueError as exc:
             item.update(flag="invalid", error=str(exc))
@@ -71,15 +78,31 @@ def batch(stream):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
+    parser.add_argument("--version", action="version", version=VERSION)
+    parser.add_argument("--format", choices=["json", "html", "csv"], default="json")
     args = parser.parse_args()
     try:
-        with args.csv.open(encoding="utf-8-sig", newline="") as source:
-            rows = list(batch(source))
+        raw = args.csv.read_bytes()
+        rows = list(batch(io.StringIO(raw.decode("utf-8-sig"), newline="")))
         if not rows:
             raise ValueError("No observations")
     except (OSError, csv.Error, ValueError) as exc:
         parser.error(str(exc))
-    print(json.dumps(rows, indent=2))
+    if args.format == "html":
+        from review_report import render
+        print(render(rows, hashlib.sha256(raw).hexdigest(), VERSION))
+    elif args.format == "csv":
+        import sys
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        keys = ["bound", "value", "criterion", "flag", "error"]
+        writer.writerow(["line", "id", *keys])
+        for row in rows:
+            label = row["inputs"]["id"] or ""
+            if label.lstrip().startswith(("=", "+", "-", "@")):
+                label = "'" + label
+            writer.writerow([row["line"], label, *(row.get(k, "") for k in keys)])
+    else:
+        print(json.dumps(rows, indent=2))
     return int(any(r["flag"] != "consistent" for r in rows))
 
 

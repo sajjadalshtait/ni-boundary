@@ -1,0 +1,3 @@
+id,scale,better,lower,upper,boundary,claim
+OVIVA_PMID30699315_failure_90CI,difference,lower,-4.9,2.2,7.5,met
+PHARE_PMID31178155_DFS_95CI,ratio,lower,0.93,1.25,1.15,not_met

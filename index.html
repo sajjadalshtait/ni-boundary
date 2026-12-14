@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>NI Boundary • Interval review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#153847;font:15px/1.5 system-ui}main,header div{width:min(1120px,94%);margin:auto}header{background:#113443;color:white}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{padding:18px 0}h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-1px}h2{font-size:19px}main{padding:28px 0}small,p,label{color:#45606c}header small{color:#a0e4d8}.grid{display:grid;grid-template-columns:minmax(300px, .88fr) minmax(340px,1.12fr);gap:18px;margin:22px 0}section{padding:22px;background:white;border:1px solid #d6e1e2;border-radius:16px;min-width:0}form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}label{font-size:13px;font-weight:600;min-width:0}input,select,button,.btn{font:inherit;max-width:100%;background:white;color:inherit;border:1px solid #c2d2d6;padding:10px;border-radius:8px}label input,label select{width:100%;margin-top:4px;color:#153847;font-size:15px}button,.btn{cursor:pointer;font-size:14px;font-weight:600}button:hover,.btn:hover{border-color:#008574}button:disabled{opacity:.5;cursor:default}.main{background:#006959;color:white}#result{font-size:26px;font-weight:bold;line-height:1.3;margin:18px 0 6px}#plot{width:100%;margin:12px 0;background:#f4f8f9;border-radius:12px}#flag{font-weight:bold;padding:10px 0}summary{cursor:pointer;color:#006959;font-weight:600}.scroll{overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text-align:left;border-bottom:1px solid #e5ebed;overflow-wrap:anywhere;min-width:110px}th{position:sticky;top:0;background:#edf4f5}#stats{margin:16px 0;font-weight:bold}#error{color:#a32c12;overflow-wrap:anywhere}footer{padding:18px 0;color:#48626b;font-size:13px}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn:focus-within{outline:2px solid #007165}.hidden{position:absolute;opacity:0;width:1px;height:1px}#rule{overflow-wrap:anywhere}
+@media(max-width:780px){.grid{grid-template-columns:1fr}section{padding:16px}main{padding-top:16px}}
+</style>
+<header><div><strong>NI &nbsp; / &nbsp; Boundary &nbsp; 0.3.0</strong><small>OFFLINE &nbsp; • &nbsp; RESEARCH TOOL</small></div></header>
+<main><h1>Noninferiority review</h1><p>Compare a published confidence interval with its prespecified boundary.</p>
+<div class="grid"><section><div class="bar"><h2>Study inputs</h2><button id="reset">Load example</button></div>
+<form id="form">
+<label>Analysis ID<input id="id" value="Example A"></label>
+<label>Effect scale<select id="scale"><option value="difference">Difference</option><option value="ratio">Ratio</option></select></label>
+<label>Favorable direction<select id="better"><option value="lower">Lower</option><option value="higher">Higher</option></select></label>
+<label>Signed boundary<input id="boundary" value="1"></label>
+<label>Lower CI limit<input id="lower" value="-0.2"></label>
+<label>Upper CI limit<input id="upper" value="0.7"></label>
+<label>Reported claim<select id="claim"><option value="met">NI established</option><option value="not_met">Not established</option><option value="unknown">Unknown</option></select></label>
+<button class="main">Add to table</button></form>
+<details><summary>How to enter a boundary</summary><p>Use experimental minus control or experimental divided by control. For higher-is-better, use a negative difference or ratio below 1. For lower-is-better, use a positive difference or ratio above 1. Use matching units. Enter plain decimals with a dot, without % signs. Never switch direction without checking the contrast.</p></details></section>
+<section aria-live="polite"><h2>Interval check</h2><div id="result"></div><p id="rule"></p>
+<svg viewBox="0 0 460 158" id="plot" role="img" aria-label="CI relative to the null and boundary"></svg>
+<div id="flag"></div><p>Check the original precision, confidence level and analysis population. Failure to establish noninferiority does not establish inferiority.</p></section></div>
+<section><div class="bar"><h2>Batch review</h2><div class="actions">
+<label class="btn">Import CSV<input class="hidden" type="file" id="file" accept=".csv,text/csv"></label>
+<button id="template">Template</button><button id="export" disabled>Save all JSON</button><button id="clear">Clear</button></div></div>
+<p>Imports append rows. Use unique IDs. Select an ID to inspect its values.</p>
+<div id="error" role="alert"></div><div class="bar"><div id="stats"></div><div class="actions"><input id="search" placeholder="Find analysis" aria-label="Find analysis"><select id="filter" aria-label="Show rows"><option value="">All rows</option><option value="review">Needs review</option><option value="consistent">Consistent</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>Analysis</th><th>Interval</th><th>Boundary</th><th>Criterion</th><th>Flag</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Prototype for arithmetic screening only. No network requests. Data stay in this tab until exported or closed. Use the Python CLI for scientific notation. The chart is approximate; decisions use exact decimal comparisons.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), keys='id scale better lower upper boundary claim'.split(' ');
+const demo=()=>Object.fromEntries(keys.map(k=>[k,$(k).value])), initial=demo();
+let records=[];
+function compare(a,b){
+ const split=s=>s.trim().replace(/^([+-]?)\./,'$10.').split('.');
+ const [x,f='']=split(a),[y,g='']=split(b),n=Math.max(f.length,g.length);
+ const diff=BigInt(x+f.padEnd(n,'0'))-BigInt(y+g.padEnd(n,'0'));
+ return diff<0n?-1:diff>0n?1:0;
+}
+function audit(r){
+ const invalid=error=>({criterion:'invalid',flag:'invalid',error});
+ if(!r.id.trim()) return invalid('Enter an analysis ID.');
+ if(!['ratio','difference'].includes(r.scale)||!['higher','lower'].includes(r.better)||!['met','not_met','unknown'].includes(r.claim))return invalid('Check scale, direction and claim.');
+ const ratio=r.scale==='ratio',high=r.better==='higher',nullVal=ratio?'1':'0';
+ for(const v of [r.lower,r.upper,r.boundary]){
+ if(v.length>128||!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(v.trim()))return invalid('Use plain decimals up to 128 characters.');
+ if(ratio&&compare(v,'0')<=0)return invalid('Ratio values must be positive.');
+ }
+ if(compare(r.lower,r.upper)>0)return invalid('Lower limit exceeds upper limit.');
+ const sign=high?1:-1;
+ if(sign*compare(r.boundary,nullVal)>=0)return invalid('Check the boundary sign and direction.');
+ const bound=high?'lower':'upper',d=sign*compare(r[bound],r.boundary);
+ const criterion=d===0?'touches_boundary':d>0?'met':'not_met';
+ const flag=d===0?'review_precision':r.claim==='unknown'?'no_claim':r.claim===criterion?'consistent':'review_claim';
+ return {criterion,flag,bound,value:r[bound]};
+}
+function draw(r,a){
+ const svg=$('plot');svg.replaceChildren();
+ if(a.error)return;
+ const [l,u,b,z]=[+r.lower,+r.upper,+r.boundary,r.scale==='ratio'?1:0];
+ const min=Math.min(l,b,z),max=Math.max(u,b,z),x=v=>40+380*(v-min)/(max-min);
+ if(!Number.isFinite(x(b))||Math.abs(x(b)-x(z))<1){svg.textContent='';return}
+ function shape(name,attrs,label=''){
+  const s=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);
+  s.textContent=label;svg.append(s);
+ }
+ const line=(x1,y1,x2,y2,stroke,w=2)=>shape('line',{x1,y1,x2,y2,stroke,'stroke-width':w});
+ const text=(x,y,t)=>shape('text',{x,y,'text-anchor':'middle','font-size':14,fill:'#143744'},t);
+ const high=r.better==='higher',col=a.flag==='review_precision'?'#bd6614':'#006c62';
+ shape('rect',{x:high?x(b):20,y:37,width:high?440-x(b):x(b)-20,height:72,fill:'#d3eee6'});
+ line(x(z),36,x(z),117,'#77919b');line(x(b),28,x(b),110,'#af4c14',3);
+ line(x(l),72,x(u),72,col,5);
+ for(const v of [l,u])line(x(v),61,x(v),83,col,4);
+ text(Math.max(65,Math.min(395,x(b))),21,'Boundary');text(x(z),135,'Null '+z);
+}
+function update(){
+ const r=demo(),a=audit(r);
+ $('result').textContent=({met:'Criterion met',not_met:'Criterion not met',touches_boundary:'At the boundary',invalid:'Check inputs'})[a.criterion];
+ $('rule').textContent=a.error||('Required: '+a.bound+' limit '+a.value+(r.better==='higher'?' > ':' < ')+r.boundary);
+ $('flag').textContent=({consistent:'Matches reported claim',review_claim:'Review claim against source',no_claim:'No claim to compare',review_precision:'Check unrounded values',invalid:''})[a.flag];
+ draw(r,a);return a;
+}
+function load(r){for(const k of keys)$(k).value=r[k];update()}
+function parseCSV(text){
+ const data=[];let row=[],s='',quoted=false,closed=false;
+ text=text.replace(/^\uFEFF/,'');
+ for(let i=0;i<=text.length;i++){
+ const c=i===text.length?'\n':text[i];
+ if(quoted){if(c==='"'){if(text[i+1]==='"'){s+='"';i++}else{quoted=false;closed=true}}else s+=c;continue}
+ if(c===','||c==='\n'||c==='\r'){
+ row.push(s);s='';closed=false;
+ if(c!==','){if(row.length!==1||row[0]!=='')data.push(row);row=[];if(c==='\r'&&text[i+1]==='\n')i++}
+ }else if(c==='"'&&!s&&!closed)quoted=true;
+ else if(c==='"'||closed)throw Error('Invalid CSV quoting.');
+ else s+=c;
+ }
+ if(quoted||data.length<2||JSON.stringify(data.shift())!==JSON.stringify(keys))throw Error('Check the header and quotes. Use the template.');
+ return data.map((v,i)=>{if(v.length!==7)throw Error('Expected seven columns in record '+(i+2));return Object.fromEntries(keys.map((k,j)=>[k,v[j]]))});
+}
+function assess(data){
+ const seen=new Map();
+ for(const r of data)seen.set(r.id.trim(),(seen.get(r.id.trim())||0)+1);
+ return data.map(inputs=>({inputs,...(seen.get(inputs.id.trim())>1?{criterion:'invalid',flag:'invalid',error:'Duplicate id'}:audit(inputs))}));
+}
+function refresh(){
+ const rows=assess(records),mode=$('filter').value,q=$('search').value.toLowerCase();
+ $('export').disabled=!rows.length;$('rows').replaceChildren();
+ let shown=0;
+ for(const a of rows){
+ const r=a.inputs;
+ if(!r.id.toLowerCase().includes(q)||(mode==='review'&&a.flag==='consistent')||(mode==='consistent'&&a.flag!=='consistent'))continue;
+ shown++;
+ const tr=$('rows').insertRow(),btn=document.createElement('button');
+ btn.textContent=r.id||'(missing)';btn.onclick=()=>{load(r);$('form').scrollIntoView()};tr.insertCell().append(btn);
+ for(const v of ['['+r.lower+', '+r.upper+']',r.boundary,a.criterion,a.error||a.flag])tr.insertCell().textContent=v;
+ }
+ $('stats').textContent=rows.length+' total · '+rows.filter(a=>a.flag!=='consistent').length+' to review · '+shown+' shown';
+}
+function save(name,content){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+$('form').oninput=update;$('reset').onclick=()=>load(initial);
+$('form').onsubmit=e=>{e.preventDefault();if(!update().error){records.push(demo());refresh()}};
+$('search').oninput=$('filter').onchange=refresh;
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>2000000)throw Error('Use CLI for files over 2 MB.');
+ const added=parseCSV(await file.text());if(records.length+added.length>5000)throw Error('Use CLI above 5,000 rows.');
+ records=records.concat(added);$('error').textContent='';refresh()}
+ catch(err){$('error').textContent=err.message}finally{e.target.value=''}
+};
+$('export').onclick=()=>save('review.json',JSON.stringify(assess(records),null,2));
+$('template').onclick=()=>save('template.csv',keys.join(',')+'\n'+keys.map(k=>initial[k]).join(',')+'\n');
+$('clear').onclick=()=>{if(!records.length||confirm('Clear all rows?')){records=[];$('error').textContent='';$('search').value=$('filter').value='';refresh()}};
+update();refresh();
+</script></html>

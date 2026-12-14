@@ -1,0 +1,104 @@
+id,url,ci_percent,abstract_NCT,source_locator,sample
+PMID43144355,https://pubmed.ncbi.nlm.nih.gov/43144355/,95,,abstract: match CI pair and margin,benchmark
+PMID43081154,https://pubmed.ncbi.nlm.nih.gov/43081154/,95,,abstract: match CI pair and margin,benchmark
+PMID43076476,https://pubmed.ncbi.nlm.nih.gov/43076476/,95,NCT05994378,first contrast,benchmark
+PMID43031678,https://pubmed.ncbi.nlm.nih.gov/43031678/,95,,abstract: match CI pair and margin,benchmark
+PMID43018973,https://pubmed.ncbi.nlm.nih.gov/43018973/,90,NCT05796115,abstract: match CI pair and margin,benchmark
+PMID43003106,https://pubmed.ncbi.nlm.nih.gov/43003106/,95,NCT06077864,abstract: match CI pair and margin,benchmark
+PMID42953556,https://pubmed.ncbi.nlm.nih.gov/42953556/,95,,abstract: match CI pair and margin,benchmark
+PMID42874104,https://pubmed.ncbi.nlm.nih.gov/42874104/,95,NCT05546242,abstract: match CI pair and margin,benchmark
+PMID42858622,https://pubmed.ncbi.nlm.nih.gov/42858622/,95,,abstract: match CI pair and margin,benchmark
+PMID42786378,https://pubmed.ncbi.nlm.nih.gov/42786378/,95,NCT06134479,MII oocytes,benchmark
+PMID42748421,https://pubmed.ncbi.nlm.nih.gov/42748421/,95,NCT03806166,abstract: match CI pair and margin,benchmark
+PMID42715189,https://pubmed.ncbi.nlm.nih.gov/42715189/,95,,inconclusive coded as not established,benchmark
+PMID42691062,https://pubmed.ncbi.nlm.nih.gov/42691062/,95,,clinical response only,benchmark
+PMID42670987,https://pubmed.ncbi.nlm.nih.gov/42670987/,95,NCT04310046,abstract: match CI pair and margin,benchmark
+PMID42670964,https://pubmed.ncbi.nlm.nih.gov/42670964/,90,NCT03947229,abstract: match CI pair and margin,benchmark
+PMID42670955,https://pubmed.ncbi.nlm.nih.gov/42670955/,95,NCT05709626,abstract: match CI pair and margin,benchmark
+PMID42667934,https://pubmed.ncbi.nlm.nih.gov/42667934/,95,NCT05649384,abstract: match CI pair and margin,benchmark
+PMID42617035,https://pubmed.ncbi.nlm.nih.gov/42617035/,95,,abstract: match CI pair and margin,benchmark
+PMID42593819,https://pubmed.ncbi.nlm.nih.gov/42593819/,95,NCT06924723,abstract: match CI pair and margin,benchmark
+PMID42580354,https://pubmed.ncbi.nlm.nih.gov/42580354/,95,NCT02547883,abstract: match CI pair and margin,benchmark
+PMID42570212,https://pubmed.ncbi.nlm.nih.gov/42570212/,95,,abstract: match CI pair and margin,benchmark
+PMID42536019,https://pubmed.ncbi.nlm.nih.gov/42536019/,95,NCT05924438,abstract: match CI pair and margin,benchmark
+PMID42535876,https://pubmed.ncbi.nlm.nih.gov/42535876/,95,,overall vomiting control,benchmark
+PMID42462332,https://pubmed.ncbi.nlm.nih.gov/42462332/,95,NCT06091436,abstract: match CI pair and margin,benchmark
+PMID42438797,https://pubmed.ncbi.nlm.nih.gov/42438797/,95,,abstract: match CI pair and margin,benchmark
+PMID42423524,https://pubmed.ncbi.nlm.nih.gov/42423524/,95,,primary not supportive population,benchmark
+PMID42387309,https://pubmed.ncbi.nlm.nih.gov/42387309/,95,,abstract: match CI pair and margin,benchmark
+PMID42369372,https://pubmed.ncbi.nlm.nih.gov/42369372/,95,NCT05643066,first dose comparison,benchmark
+PMID42349760,https://pubmed.ncbi.nlm.nih.gov/42349760/,90,,abstract: match CI pair and margin,benchmark
+PMID42341301,https://pubmed.ncbi.nlm.nih.gov/42341301/,95,NCT04062201,abstract: match CI pair and margin,benchmark
+PMID42339560,https://pubmed.ncbi.nlm.nih.gov/42339560/,95,,abstract: match CI pair and margin,benchmark
+PMID42319125,https://pubmed.ncbi.nlm.nih.gov/42319125/,95,NCT06584279,csPCa detection,benchmark
+PMID42302804,https://pubmed.ncbi.nlm.nih.gov/42302804/,95,NCT05329701,abstract: match CI pair and margin,benchmark
+PMID42300723,https://pubmed.ncbi.nlm.nih.gov/42300723/,95,NCT05341817,abstract: match CI pair and margin,benchmark
+PMID42295759,https://pubmed.ncbi.nlm.nih.gov/42295759/,95,NCT03893474,abstract: match CI pair and margin,benchmark
+PMID42269655,https://pubmed.ncbi.nlm.nih.gov/42269655/,95,NCT05154162,cancer detection,benchmark
+PMID42249212,https://pubmed.ncbi.nlm.nih.gov/42249212/,95,,abstract: match CI pair and margin,benchmark
+PMID42241642,https://pubmed.ncbi.nlm.nih.gov/42241642/,95,,first RD,benchmark
+PMID42154446,https://pubmed.ncbi.nlm.nih.gov/42154446/,95,,abstract: match CI pair and margin,benchmark
+PMID42140479,https://pubmed.ncbi.nlm.nih.gov/42140479/,90,NCT04885855,SVR12,benchmark
+PMID42135177,https://pubmed.ncbi.nlm.nih.gov/42135177/,90,NCT06846112,abstract: match CI pair and margin,benchmark
+PMID41945711,https://pubmed.ncbi.nlm.nih.gov/41945711/,95,,HBeAg-positive,benchmark
+PMID41933558,https://pubmed.ncbi.nlm.nih.gov/41933558/,90,,abstract: match CI pair and margin,benchmark
+PMID41921523,https://pubmed.ncbi.nlm.nih.gov/41921523/,95,NCT05078619,abstract: match CI pair and margin,benchmark
+PMID41915173,https://pubmed.ncbi.nlm.nih.gov/41915173/,95,NCT05782894,abstract: match CI pair and margin,benchmark
+PMID41910382,https://pubmed.ncbi.nlm.nih.gov/41910382/,95,NCT04931771,abstract: match CI pair and margin,benchmark
+PMID41910347,https://pubmed.ncbi.nlm.nih.gov/41910347/,95,NCT04394546,abstract: match CI pair and margin,benchmark
+PMID41878675,https://pubmed.ncbi.nlm.nih.gov/41878675/,95,,abstract: match CI pair and margin,benchmark
+PMID41855428,https://pubmed.ncbi.nlm.nih.gov/41855428/,95,NCT06222294,abstract: match CI pair and margin,benchmark
+PMID41833903,https://pubmed.ncbi.nlm.nih.gov/41833903/,95,,abstract: match CI pair and margin,benchmark
+PMID41807028,https://pubmed.ncbi.nlm.nih.gov/41807028/,95,NCT01151202,abstract: match CI pair and margin,benchmark
+PMID41763226,https://pubmed.ncbi.nlm.nih.gov/41763226/,95,NCT05705349,abstract: match CI pair and margin,benchmark
+PMID41761107,https://pubmed.ncbi.nlm.nih.gov/41761107/,95,,abstract: match CI pair and margin,benchmark
+PMID41705571,https://pubmed.ncbi.nlm.nih.gov/41705571/,95,,abstract: match CI pair and margin,benchmark
+PMID41692011,https://pubmed.ncbi.nlm.nih.gov/41692011/,95,NCT05452616,per protocol,benchmark
+PMID41671005,https://pubmed.ncbi.nlm.nih.gov/41671005/,95,,abstract: match CI pair and margin,benchmark
+PMID41397634,https://pubmed.ncbi.nlm.nih.gov/41397634/,95,,abstract: match CI pair and margin,benchmark
+PMID41385574,https://pubmed.ncbi.nlm.nih.gov/41385574/,95,,abstract: match CI pair and margin,benchmark
+PMID41338400,https://pubmed.ncbi.nlm.nih.gov/41338400/,95,,abstract: match CI pair and margin,benchmark
+PMID41270377,https://pubmed.ncbi.nlm.nih.gov/41270377/,95,NCT06482658,GG 2 or higher,benchmark
+PMID41262435,https://pubmed.ncbi.nlm.nih.gov/41262435/,95,,abstract: match CI pair and margin,benchmark
+PMID41231022,https://pubmed.ncbi.nlm.nih.gov/41231022/,95,NCT04670809,abstract: match CI pair and margin,benchmark
+PMID41177916,https://pubmed.ncbi.nlm.nih.gov/41177916/,95,,inconclusive coded as not established,benchmark
+PMID41159885,https://pubmed.ncbi.nlm.nih.gov/41159885/,95,NCT03680963,abstract: match CI pair and margin,benchmark
+PMID41085306,https://pubmed.ncbi.nlm.nih.gov/41085306/,95,,abstract: match CI pair and margin,benchmark
+PMID40923686,https://pubmed.ncbi.nlm.nih.gov/40923686/,95,,abstract: match CI pair and margin,benchmark
+PMID40888723,https://pubmed.ncbi.nlm.nih.gov/40888723/,95,NCT04360720,abstract: match CI pair and margin,benchmark
+PMID40856135,https://pubmed.ncbi.nlm.nih.gov/40856135/,95,NCT05393583,abstract: match CI pair and margin,benchmark
+PMID40796274,https://pubmed.ncbi.nlm.nih.gov/40796274/,95,,abstract: match CI pair and margin,benchmark
+PMID40740147,https://pubmed.ncbi.nlm.nih.gov/40740147/,95,,abstract: match CI pair and margin,benchmark
+PMID40683298,https://pubmed.ncbi.nlm.nih.gov/40683298/,95,NCT03896685,mITT only vs overall conclusion; PP differs,context
+PMID40533283,https://pubmed.ncbi.nlm.nih.gov/40533283/,95,,abstract: match CI pair and margin,benchmark
+PMID40462707,https://pubmed.ncbi.nlm.nih.gov/40462707/,95,,abstract: match CI pair and margin,benchmark
+PMID40461346,https://pubmed.ncbi.nlm.nih.gov/40461346/,95,,abstract: match CI pair and margin,benchmark
+PMID40412428,https://pubmed.ncbi.nlm.nih.gov/40412428/,95,NCT03734640,printed equality; qualified claim left unknown,context
+PMID40404296,https://pubmed.ncbi.nlm.nih.gov/40404296/,95,,abstract: match CI pair and margin,benchmark
+PMID40369895,https://pubmed.ncbi.nlm.nih.gov/40369895/,95,,abstract: match CI pair and margin,benchmark
+PMID40366680,https://pubmed.ncbi.nlm.nih.gov/40366680/,90,NCT04331691,abstract: match CI pair and margin,benchmark
+PMID40289343,https://pubmed.ncbi.nlm.nih.gov/40289343/,95,,abstract: match CI pair and margin,benchmark
+PMID40086461,https://pubmed.ncbi.nlm.nih.gov/40086461/,95,NCT05093829,serogroup A,benchmark
+PMID40048197,https://pubmed.ncbi.nlm.nih.gov/40048197/,95,NCT04108156,abstract: match CI pair and margin,benchmark
+PMID39978372,https://pubmed.ncbi.nlm.nih.gov/39978372/,95,,abstract: match CI pair and margin,benchmark
+PMID39949051,https://pubmed.ncbi.nlm.nih.gov/39949051/,95,NCT05024721,abstract: match CI pair and margin,benchmark
+PMID39879593,https://pubmed.ncbi.nlm.nih.gov/39879593/,95,NCT02754765,BCLLfxZ mITT,benchmark
+PMID39870096,https://pubmed.ncbi.nlm.nih.gov/39870096/,95,NCT04034485,abstract: match CI pair and margin,benchmark
+PMID39828249,https://pubmed.ncbi.nlm.nih.gov/39828249/,95,,abstract: match CI pair and margin,benchmark
+PMID39787453,https://pubmed.ncbi.nlm.nih.gov/39787453/,95,NCT03264547,abstract: match CI pair and margin,benchmark
+PMID39529298,https://pubmed.ncbi.nlm.nih.gov/39529298/,95,,abstract: match CI pair and margin,benchmark
+PMID39491784,https://pubmed.ncbi.nlm.nih.gov/39491784/,95,,abstract: match CI pair and margin,benchmark
+PMID39383454,https://pubmed.ncbi.nlm.nih.gov/39383454/,95,,abstract: match CI pair and margin,benchmark
+PMID39151647,https://pubmed.ncbi.nlm.nih.gov/39151647/,95,NCT02770508,abstract: match CI pair and margin,benchmark
+PMID39111800,https://pubmed.ncbi.nlm.nih.gov/39111800/,95,NCT02051374,abstract: match CI pair and margin,benchmark
+PMID38880118,https://pubmed.ncbi.nlm.nih.gov/38880118/,95,,first population only; PP differs,benchmark
+PMID38857509,https://pubmed.ncbi.nlm.nih.gov/38857509/,95,NCT04296396,abstract: match CI pair and margin,benchmark
+PMID38852600,https://pubmed.ncbi.nlm.nih.gov/38852600/,95,NCT04203550,abstract: match CI pair and margin,benchmark
+PMID38777999,https://pubmed.ncbi.nlm.nih.gov/38777999/,95,,abstract: match CI pair and margin,benchmark
+PMID38614631,https://pubmed.ncbi.nlm.nih.gov/38614631/,95,NCT04760236,abstract: match CI pair and margin,benchmark
+PMID38450556,https://pubmed.ncbi.nlm.nih.gov/38450556/,95,,first comparison,benchmark
+PMID38393328,https://pubmed.ncbi.nlm.nih.gov/38393328/,95,NCT04157348,abstract: match CI pair and margin,benchmark
+PMID38320155,https://pubmed.ncbi.nlm.nih.gov/38320155/,90,NCT02581527,reported loss of favorable response SR2,benchmark
+PMID38282483,https://pubmed.ncbi.nlm.nih.gov/38282483/,95,,abstract: match CI pair and margin,benchmark
+PMID38251524,https://pubmed.ncbi.nlm.nih.gov/38251524/,90,NCT03505008,abstract: match CI pair and margin,benchmark
+PMID38113248,https://pubmed.ncbi.nlm.nih.gov/38113248/,95,,abstract: match CI pair and margin,benchmark

@@ -1,10 +1,32 @@
-# NI Boundary
+# NI Boundary · 0.3.0
 
-A small offline Python tool for systematic reviewers checking whether published
-noninferiority claims agree with reported confidence intervals. One row per
-contrast and analysis population. No patient data or third-party dependencies.
+Check published noninferiority intervals offline, one analysis at a time
+or in batches. Research prototype for reviewers. No data upload required.
 
-## 0.2.0 · Offline review reports
+**[Download ZIP](https://github.com/sajjadalshtait/ni-boundary/archive/refs/heads/main.zip)** · [Methods and limitations](METHODS.md) · [Sources](sources.csv)
+
+## Open the graphical tool
+
+1. Extract the ZIP and open **index.html** in a modern browser with BigInt support.
+   No Python, server or account needed. GitHub file preview shows source code.
+2. Try the example, or enter the signed boundary, interval and reported claim.
+   The shaded area shows the favorable side. Inspect exact values in the rule.
+3. Import example.csv or benchmark.csv. Use the filter to find rows needing
+   review. Select an ID to inspect it. Imports append. Clear before reimporting.
+4. Save all JSON before closing. Export includes hidden rows too. The interface
+   supports plain decimals up to 128 characters and CSV files up to 2 MB
+   and 5,000 rows. Use the CLI for exponent notation or larger batches.
+
+![Offline interval review with synthetic examples](preview.png)
+
+## Published examples and verification
+
+101 selected report contrasts and two separate context checks are linked to
+PubMed. The selection was unblinded and deliberately illustrative. Read
+[METHODS.md](METHODS.md) before interpreting agreement. Run python benchmark.py
+for the reproducible counts.
+
+## Python CLI · Offline review reports
 
 Download the repository using **Code → Download ZIP**, extract it and run
 the commands below from that directory. Keep ni_audit.py and review_report.py together.

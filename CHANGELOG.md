@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0
+
+* Add standalone browser UI, chart, batch import, filters and JSON export.
+* Add 101 exploratory comparisons and two context cases with PubMed links.
+* Add reproducible arithmetic and XML text checks and optional Chromium tests.
+
 ## 0.2.0
 
 * Add searchable standalone HTML reports with input SHA-256 and CSV summaries.

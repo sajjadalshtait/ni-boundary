@@ -7,7 +7,7 @@ import io
 import re
 from collections import Counter
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 

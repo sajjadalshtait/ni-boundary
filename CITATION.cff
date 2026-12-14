@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the software version used for your analysis."
+title: NI Boundary
+type: software
+authors:
+  - family-names: Al-Shtait
+    given-names: Sajjad
+version: "0.4.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/sajjadalshtait/ni-boundary"
+url: "https://sajjadalshtait.github.io/ni-boundary/"
+keywords:
+  - noninferiority
+  - randomized trials
+  - confidence intervals
+  - systematic reviews

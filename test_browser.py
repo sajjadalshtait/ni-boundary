@@ -76,3 +76,53 @@ class BrowserTests(unittest.TestCase):
         self.page.set_input_files('#file', {'name':'bad.csv', 'mimeType':'text/csv', 'buffer':b'id,bad\n1,2'})
         self.page.wait_for_selector('#error:not(:empty)')
         self.assertEqual(self.page.locator('tbody tr').count(), 2)
+
+    def test_excel_roundtrip(self):
+        self.page.click('#try')
+        with self.page.expect_download() as d:
+            self.page.click('#blank')
+        path = d.value.path()
+        self.page.set_input_files('#file', {'name':'t.xlsx','mimeType':'application/octet-stream','buffer':path.read_bytes()})
+        self.page.wait_for_function("document.querySelectorAll('tbody tr').length===5")
+        with self.page.expect_download() as d:
+            self.page.click('#xlsx')
+        self.assertEqual(d.value.path().read_bytes()[:2], b'PK')
+
+    def test_equivalence(self):
+        self.page.locator('#equiv summary').click()
+        self.assertIn('strictly inside', self.page.inner_text('#eqOut'))
+        self.page.fill('#eqH', '0.7')
+        self.assertIn('unrounded', self.page.inner_text('#eqOut'))
+        self.page.fill('#eqH', '0.6')
+        self.assertIn('not contained', self.page.inner_text('#eqOut'))
+        self.assertIn('touches_boundary', self.page.inner_text('#sensitivity'))
+
+    def test_planning(self):
+        self.page.locator('#power summary').click()
+        self.assertIn('per arm: 63 ', self.page.inner_text('#plan'))
+        self.page.fill('#sd', '-2')
+        self.assertIn('Check values', self.page.inner_text('#plan'))
+
+    def test_chart(self):
+        self.page.click('#try')
+        self.page.locator('#forest summary').click()
+        self.assertIn('Filter', self.page.inner_text('#chart'))
+        self.page.fill('#search', 'pain_')
+        self.assertEqual(self.page.locator('#chart circle').count(), 2)
+
+    def test_planning_against_scipy(self):
+        from itertools import product
+        import math
+        try:
+            from scipy.stats import norm
+        except ImportError:
+            self.skipTest("Optional reference check requires SciPy")
+        cases = list(product([1, 10, 23], [2, 4, 10], [-1, 0, .8],
+                             ["0.025", "0.05", "0.01"], ["0.80", "0.90", "0.95"], [5, 50, 170]))
+        results = self.page.evaluate("cases=>cases.map(args=>plan(...args))", cases)
+        for (sd, margin, effect, alpha, target, n), result in zip(cases, results):
+            z = norm.isf(float(alpha))
+            gap = (margin + effect) / sd
+            expected = max(2, math.ceil(2 * ((z + norm.ppf(float(target))) / gap) ** 2))
+            self.assertEqual(expected, result["size"])
+            self.assertLess(abs(result["power"] - norm.cdf(math.sqrt(n/2)*gap-z)), 1e-7)

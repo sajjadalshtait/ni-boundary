@@ -92,3 +92,13 @@ command above. The browser tests compare all 109 rows (101 + 2 context +
 4 synthetic + 2 earlier illustrations), including flags and deciding limits.
 Use independent, prespecified, blinded human extraction and trial-level
 deduplication before attempting performance estimation.
+
+## 0.4.0 implementation checks
+
+The published examples above apply to the NI interval check only. Planning
+is a separate normal approximation. The optional browser suite compares
+729 input combinations with SciPy normal quantiles and CDFs. Install SciPy
+alongside Playwright for this check. Browser tests also exercise strict
+equivalence containment, threshold contact, mixed-scale plot filtering,
+Excel template round-trip and review export. These tests do not validate
+study assumptions or replace independent scientific review.

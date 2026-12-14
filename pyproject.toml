@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ni-boundary"
+version = "0.4.0"
+description = "Offline arithmetic checks of noninferiority confidence intervals"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Sajjad Al-Shtait"}]
+keywords = ["noninferiority", "confidence intervals", "systematic reviews"]
+
+[project.urls]
+Homepage = "https://sajjadalshtait.github.io/ni-boundary/"
+Repository = "https://github.com/sajjadalshtait/ni-boundary"
+Issues = "https://github.com/sajjadalshtait/ni-boundary/issues"
+
+[project.scripts]
+ni-boundary = "ni_audit:main"
+
+[tool.setuptools]
+py-modules = ["ni_audit", "review_report"]

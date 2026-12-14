@@ -1,5 +1,13 @@
 # Changes
 
+## 0.4.0
+
+* Launch the web app and a guided four-case example.
+* Add margin sensitivity, equivalence bounds, a CI forest plot and normal planning.
+* Add values-only XLSX import, Excel export, print styles, reporting prompts and BibTeX.
+* Supply citation metadata and installable Python CLI packaging.
+
+
 ## 0.3.0
 
 * Add standalone browser UI, chart, batch import, filters and JSON export.

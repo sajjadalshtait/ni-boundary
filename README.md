@@ -1,20 +1,20 @@
-# NI Boundary · 0.3.0
+# NI Boundary · 0.4.0
 
 Check published noninferiority intervals offline, one analysis at a time
 or in batches. Research prototype for reviewers. No data upload required.
 
-**[Download ZIP](https://github.com/sajjadalshtait/ni-boundary/archive/refs/heads/main.zip)** · [Methods and limitations](METHODS.md) · [Sources](sources.csv)
+**[Open the app](https://sajjadalshtait.github.io/ni-boundary/)** · [Quick start](GUIDE.md) · **[Download ZIP](https://github.com/sajjadalshtait/ni-boundary/archive/refs/heads/main.zip)** · [Methods and limitations](METHODS.md) · [Sources](sources.csv)
 
 ## Open the graphical tool
 
-1. Extract the ZIP and open **index.html** in a modern browser with BigInt support.
+1. Choose **Try demo** online. For offline use, extract the ZIP and open **index.html** in a modern browser with BigInt support.
    No Python, server or account needed. GitHub file preview shows source code.
 2. Try the example, or enter the signed boundary, interval and reported claim.
    The shaded area shows the favorable side. Inspect exact values in the rule.
 3. Import example.csv or benchmark.csv. Use the filter to find rows needing
    review. Select an ID to inspect it. Imports append. Clear before reimporting.
-4. Save all JSON before closing. Export includes hidden rows too. The interface
-   supports plain decimals up to 128 characters and CSV files up to 2 MB
+4. Export Excel, print to PDF or save all JSON before closing. Export includes hidden rows too. The interface
+   supports plain decimals up to 128 characters and CSV or template XLSX files up to 2 MB
    and 5,000 rows. Use the CLI for exponent notation or larger batches.
 
 ![Offline interval review with synthetic examples](preview.png)
